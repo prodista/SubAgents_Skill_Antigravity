@@ -5,9 +5,12 @@ description: writer와 tester sub-agent를 병렬 실행하는 hello world 예�
 
 writer와 tester sub-agent를 아래 순서로 실행해줘:
 
-## 1단계 — writer 2개 병렬 실행
+## 사전 준비 — file-writer 정의
+`.agents/agents/writer.md`의 역할과 규칙을 `SystemPrompt`에 반영하여 `define_subagent`로 `Name: "file-writer"`, `EnableWriteTools: true`인 sub-agent를 먼저 정의해. (기존 `writer`와 이름 충돌을 피하기 위해 `file-writer` 이름 사용)
 
-두 writer를 동시에 실행해:
+## 1단계 — file-writer 2개 병렬 실행
+
+두 `file-writer`를 동시에 실행해:
 - writer-1: output/hello_en.txt 에 "Hello, World!" 작성
 - writer-2: output/hello_ko.txt 에 "안녕, 세계!" 작성
 

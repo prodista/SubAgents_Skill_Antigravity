@@ -1,15 +1,14 @@
 import os
 import re
-import json
 import hashlib
 
-# 하드코딩된 비밀번호/API키 (높음)
-SECRET_KEY = os.environ.get("SECRET_KEY", "mysecretkey1234")
-DB_PASSWORD = os.environ.get("DB_PASSWORD", "admin1234")
+# 환경변수에서 비밀키/비밀번호 로드
+SECRET_KEY = os.environ.get("SECRET_KEY", "")
+DB_PASSWORD = os.environ.get("DB_PASSWORD", "")
 
 users = {
-    "alice": hashlib.md5("password123".encode()).hexdigest(),
-    "bob":   hashlib.md5("qwerty".encode()).hexdigest(),
+    "alice": hashlib.md5(os.environ.get("ALICE_PASSWORD", "").encode()).hexdigest(),
+    "bob":   hashlib.md5(os.environ.get("BOB_PASSWORD", "").encode()).hexdigest(),
 }
 
 
@@ -19,7 +18,6 @@ def login(username, password):
 
     hashed = hashlib.md5(password.encode()).hexdigest()
     result = hashed == users[username]
-
     return result
 
 
